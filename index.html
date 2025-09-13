@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warranty Claims Fraud Prediction</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>FraudGuard</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#insights" class="nav-link">Insights</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#demo" class="nav-link">Demo</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Warranty Claims Fraud Prediction</h1>
+                <p class="hero-subtitle">Advanced ML models to detect fraudulent warranty claims and protect your business</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">91-92%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">358</span>
+                        <span class="stat-label">Claims Analyzed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">21</span>
+                        <span class="stat-label">Features</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#demo" class="btn btn-primary">Try Demo</a>
+                    <a href="#insights" class="btn btn-secondary">View Insights</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="chart-container">
+                    <canvas id="heroChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Insights Section -->
+    <section id="insights" class="insights">
+        <div class="container">
+            <h2 class="section-title">Key Insights</h2>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Regional Patterns</h3>
+                    <p>Southern region shows highest fraud rates, particularly in Andhra Pradesh and Tamil Nadu. Urban areas like Hyderabad and Chennai are hotspots.</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <h3>Product Analysis</h3>
+                    <p>TVs have higher warranty claims for personal use. ACs show fraudulent claims even without component issues.</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3>Financial Impact</h3>
+                    <p>Fraudulent claims tend to have higher values. Claims through manufacturers show higher fraud rates.</p>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Call Patterns</h3>
+                    <p>Fraudulent claims often have shorter call durations (less than 3-4 minutes) compared to genuine claims.</p>
+                </div>
+            </div>
+            
+            <!-- Data Visualization -->
+            <div class="visualization-section">
+                <h3>Data Visualization</h3>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h4>Fraud Distribution by Region</h4>
+                        <canvas id="regionChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Product Type Analysis</h4>
+                        <canvas id="productChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Claim Value Distribution</h4>
+                        <canvas id="valueChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Service Center Performance</h4>
+                        <canvas id="serviceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <h2 class="section-title">Fraud Prediction Demo</h2>
+            <p class="section-subtitle">Test our ML model with sample warranty claim data</p>
+            
+            <div class="demo-container">
+                <div class="demo-form">
+                    <h3>Enter Claim Details</h3>
+                    <form id="fraudForm">
+                        <div class="form-group">
+                            <label for="region">Region</label>
+                            <select id="region" name="region" required>
+                                <option value="">Select Region</option>
+                                <option value="North">North</option>
+                                <option value="South">South</option>
+                                <option value="East">East</option>
+                                <option value="West">West</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productType">Product Type</label>
+                            <select id="productType" name="productType" required>
+                                <option value="">Select Product</option>
+                                <option value="AC">Air Conditioner</option>
+                                <option value="TV">Television</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="consumerProfile">Consumer Profile</label>
+                            <select id="consumerProfile" name="consumerProfile" required>
+                                <option value="">Select Profile</option>
+                                <option value="Business">Business</option>
+                                <option value="Personal">Personal</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="claimValue">Claim Value (INR)</label>
+                            <input type="number" id="claimValue" name="claimValue" placeholder="Enter claim value" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productAge">Product Age (Days)</label>
+                            <input type="number" id="productAge" name="productAge" placeholder="Enter product age" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="callDuration">Call Duration (Minutes)</label>
+                            <input type="number" id="callDuration" name="callDuration" placeholder="Enter call duration" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="purchasedFrom">Purchased From</label>
+                            <select id="purchasedFrom" name="purchasedFrom" required>
+                                <option value="">Select Source</option>
+                                <option value="Dealer">Dealer</option>
+                                <option value="Manufacturer">Manufacturer</option>
+                                <option value="Internet">Internet</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Predict Fraud Risk</button>
+                    </form>
+                </div>
+                
+                <div class="demo-result">
+                    <h3>Prediction Result</h3>
+                    <div id="resultContainer" class="result-container">
+                        <div class="result-placeholder">
+                            <i class="fas fa-search"></i>
+                            <p>Enter claim details and click "Predict Fraud Risk" to see the result</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About This Project</h2>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Project Overview</h3>
+                    <p>This data science project analyzes warranty claims to predict their authenticity using machine learning. The dataset contains 358 warranty claims with 21 features including region, product details, claim values, and customer information.</p>
+                    
+                    <h3>Methodology</h3>
+                    <p>We employed multiple machine learning algorithms including Decision Tree Classifier, Random Forest Classifier, and Logistic Regression. These models achieved excellent accuracy levels of 91-92%.</p>
+                    
+                    <h3>Key Findings</h3>
+                    <ul>
+                        <li>Southern regions show highest fraud rates</li>
+                        <li>Urban areas like Hyderabad and Chennai are fraud hotspots</li>
+                        <li>TVs have higher warranty claims for personal use</li>
+                        <li>Fraudulent claims often have higher values</li>
+                        <li>Shorter call durations correlate with fraud</li>
+                        <li>Service center 13 had highest fraud rate</li>
+                    </ul>
+                    
+                    <h3>Impact</h3>
+                    <p>This project helps identify and prevent warranty claims fraud, saving resources and enhancing the efficiency of warranty claim processing systems.</p>
+                </div>
+                
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <h4>Dataset Size</h4>
+                        <span class="stat-number">358</span>
+                        <span class="stat-label">Claims</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Features</h4>
+                        <span class="stat-number">21</span>
+                        <span class="stat-label">Variables</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Model Accuracy</h4>
+                        <span class="stat-number">91-92%</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Algorithms Used</h4>
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">ML Models</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FraudGuard</h3>
+                    <p>Advanced warranty claims fraud detection using machine learning</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#insights">Insights</a></li>
+                        <li><a href="#demo">Demo</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Technologies</h4>
+                    <ul>
+                        <li>Python</li>
+                        <li>Machine Learning</li>
+                        <li>Data Analysis</li>
+                        <li>Web Development</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Warranty Claims Fraud Prediction Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,1 @@
+Advanced ML-powered warranty fraud detection system with 91-92% accuracy. Interactive web platform featuring data visualizations, regional fraud patterns analysis, and live prediction demo. Analyzes 358 claims across 21 features to identify fraudulent warranty claims, helping businesses save resources and enhance claim processing efficiency.
